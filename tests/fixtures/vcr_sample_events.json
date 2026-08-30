@@ -1,0 +1,99 @@
+{
+  "data": {
+    "reportData": {
+      "report": {
+        "title": "vCloudrest +3 Trial Run (Synthetic Fixture)",
+        "fights": [
+          {
+            "id": 1,
+            "name": "Zmaja",
+            "startTime": 10000,
+            "endTime": 70000,
+            "kill": true
+          }
+        ],
+        "events": {
+          "data": [
+            {
+              "timestamp": 8000,
+              "type": "applybuff",
+              "ability": {
+                "id": 106050,
+                "name": "Major Vulnerability"
+              },
+              "sourceID": 10,
+              "targetID": 1,
+              "duration": 6000
+            },
+            {
+              "timestamp": 12000,
+              "type": "applybuff",
+              "ability": {
+                "id": 106050,
+                "name": "Major Vulnerability"
+              },
+              "sourceID": 10,
+              "targetID": 2,
+              "duration": 4000
+            },
+            {
+              "timestamp": 15000,
+              "type": "applybuff",
+              "ability": {
+                "id": 106051,
+                "name": "Minor Vulnerability"
+              },
+              "sourceID": 12,
+              "targetID": 1,
+              "duration": 5000
+            },
+            {
+              "timestamp": 20000,
+              "type": "applybuff",
+              "ability": {
+                "id": 106050,
+                "name": "Major Vulnerability"
+              },
+              "sourceID": 10,
+              "targetID": 1,
+              "duration": 5000
+            },
+            {
+              "timestamp": 35000,
+              "type": "applybuff",
+              "ability": {
+                "id": 106050,
+                "name": "Major Vulnerability"
+              },
+              "sourceID": 10,
+              "targetID": 1,
+              "duration": 8000
+            },
+            {
+              "timestamp": 38000,
+              "type": "applybuff",
+              "ability": {
+                "id": 106050,
+                "name": "Major Vulnerability"
+              },
+              "sourceID": 11,
+              "targetID": 1,
+              "duration": 8000
+            },
+            {
+              "timestamp": 66000,
+              "type": "applybuff",
+              "ability": {
+                "id": 106050,
+                "name": "Major Vulnerability"
+              },
+              "sourceID": 10,
+              "targetID": 1,
+              "duration": 8000
+            }
+          ]
+        }
+      }
+    }
+  }
+}
