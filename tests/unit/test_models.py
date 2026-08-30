@@ -1,5 +1,7 @@
 from dataclasses import FrozenInstanceError
+
 import pytest
+
 from esologs.domain.models import CombatEvent, TimeInterval, UptimeResult
 
 
@@ -48,7 +50,9 @@ def test_time_interval_valid() -> None:
 
 
 def test_time_interval_invalid_raises_value_error() -> None:
-    with pytest.raises(ValueError, match="Interval end \\(999\\) cannot be less than start \\(1000\\)"):
+    with pytest.raises(
+        ValueError, match="Interval end \\(999\\) cannot be less than start \\(1000\\)"
+    ):
         TimeInterval(start=1000, end=999)
 
 

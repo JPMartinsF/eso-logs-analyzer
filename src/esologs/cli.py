@@ -2,7 +2,7 @@
 
 import argparse
 import sys
-from pathlib import Path
+
 from esologs.adapters.local_json import load_events_from_json
 from esologs.domain.models import TimeInterval
 from esologs.engine.calculator import calculate_bounded_uptime
@@ -35,7 +35,9 @@ def format_uptime_summary(
     combat_duration_sec = combat_duration_ms / 1000.0
     active_sec = active_ms / 1000.0
 
-    ability_display = f"[{ability_id}] {ability_name}".strip() if ability_name else f"[{ability_id}]"
+    ability_display = (
+        f"[{ability_id}] {ability_name}".strip() if ability_name else f"[{ability_id}]"
+    )
     target_display = f"Target ID: {target_id}" if target_id is not None else "All Targets"
 
     lines = [

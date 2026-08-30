@@ -1,10 +1,11 @@
 """Unit tests for interval merging engine and bounded uptime calculator."""
 
 import math
+
 import pytest
+
 from esologs.domain.models import TimeInterval
 from esologs.engine.calculator import calculate_bounded_uptime, merge_intervals
-
 
 # ---------------------------------------------------------------------------
 # merge_intervals Unit Tests
@@ -166,19 +167,25 @@ def test_calculate_bounded_uptime_boundary_clipping() -> None:
     """Intervals spanning or clipping combat bounds are clamped to [combat_start, combat_end]."""
     # Spanning across combat bounds (0 to 500 in bounds 100 to 400)
     intervals_span = [TimeInterval(start=0, end=500)]
-    total_ms, uptime_pct = calculate_bounded_uptime(intervals_span, combat_start=100, combat_end=400)
+    total_ms, uptime_pct = calculate_bounded_uptime(
+        intervals_span, combat_start=100, combat_end=400
+    )
     assert total_ms == 300
     assert uptime_pct == 100.0
 
     # Clipping pre-start (50 to 250 in bounds 100 to 400 -> 100 to 250 = 150ms)
     intervals_pre = [TimeInterval(start=50, end=250)]
-    total_ms_pre, uptime_pct_pre = calculate_bounded_uptime(intervals_pre, combat_start=100, combat_end=400)
+    total_ms_pre, uptime_pct_pre = calculate_bounded_uptime(
+        intervals_pre, combat_start=100, combat_end=400
+    )
     assert total_ms_pre == 150
     assert uptime_pct_pre == 50.0
 
     # Clipping post-end (250 to 450 in bounds 100 to 400 -> 250 to 400 = 150ms)
     intervals_post = [TimeInterval(start=250, end=450)]
-    total_ms_post, uptime_pct_post = calculate_bounded_uptime(intervals_post, combat_start=100, combat_end=400)
+    total_ms_post, uptime_pct_post = calculate_bounded_uptime(
+        intervals_post, combat_start=100, combat_end=400
+    )
     assert total_ms_post == 150
     assert uptime_pct_post == 50.0
 
@@ -197,12 +204,14 @@ def test_calculate_bounded_uptime_strictly_outside_bounds() -> None:
 def test_calculate_bounded_uptime_complex_mixture() -> None:
     """Complex scenario with outside intervals, overlapping intervals, and boundary clippings."""
     intervals = [
-        TimeInterval(start=0, end=50),      # strictly before (0ms)
-        TimeInterval(start=90, end=150),    # merges with next -> [90, 200], clipped to [100, 200] (100ms)
+        TimeInterval(start=0, end=50),  # strictly before (0ms)
+        TimeInterval(
+            start=90, end=150
+        ),  # merges with next -> [90, 200], clipped to [100, 200] (100ms)
         TimeInterval(start=140, end=200),
-        TimeInterval(start=300, end=350),   # inside [300, 350] (50ms)
-        TimeInterval(start=380, end=500),   # clipped to [380, 400] (20ms)
-        TimeInterval(start=550, end=600),   # strictly after (0ms)
+        TimeInterval(start=300, end=350),  # inside [300, 350] (50ms)
+        TimeInterval(start=380, end=500),  # clipped to [380, 400] (20ms)
+        TimeInterval(start=550, end=600),  # strictly after (0ms)
     ]
     # combat: 100 to 400 (duration: 300ms)
     # total active: 100 + 50 + 20 = 170ms

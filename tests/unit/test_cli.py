@@ -1,6 +1,5 @@
 """Unit tests for the CLI module."""
 
-import pytest
 from esologs.cli import build_parser, format_uptime_summary
 
 

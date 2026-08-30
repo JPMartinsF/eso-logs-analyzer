@@ -25,9 +25,7 @@ class TimeInterval:
 
     def __post_init__(self) -> None:
         if self.end < self.start:
-            raise ValueError(
-                f"Interval end ({self.end}) cannot be less than start ({self.start})"
-            )
+            raise ValueError(f"Interval end ({self.end}) cannot be less than start ({self.start})")
 
 
 @dataclass(frozen=True, slots=True)

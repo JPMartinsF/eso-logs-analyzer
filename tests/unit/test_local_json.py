@@ -2,7 +2,9 @@
 
 import json
 from pathlib import Path
+
 import pytest
+
 from esologs.adapters.local_json import load_events_from_json
 from esologs.domain.models import CombatEvent
 
@@ -105,7 +107,11 @@ def test_load_events_from_json_malformed_records_skipped(tmp_path: Path) -> None
             "not a dict",
             {"timestamp": "invalid_number", "ability_id": 100},
             {"timestamp": 2000},  # missing ability
-            {"timestamp": 3000, "ability": {"id": 106050, "name": "Major Vulnerability"}, "duration": -500},  # negative duration
+            {
+                "timestamp": 3000,
+                "ability": {"id": 106050, "name": "Major Vulnerability"},
+                "duration": -500,
+            },  # negative duration
             {
                 "timestamp": 4000,
                 "type": "applybuff",

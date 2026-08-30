@@ -1,23 +1,29 @@
 """Integration test for the Walking Skeleton CLI execution."""
 
 from pathlib import Path
+
 import pytest
+
 from esologs.cli import main
 
 FIXTURES_DIR = Path(__file__).resolve().parent.parent / "fixtures"
 SAMPLE_FIXTURE_PATH = FIXTURES_DIR / "vcr_sample_events.json"
 
 
-def test_walking_skeleton_cli_major_vulnerability_target_1(capsys: pytest.CaptureFixture[str]) -> None:
+def test_walking_skeleton_cli_major_vulnerability_target_1(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     """End-to-end execution of CLI on synthetic fixture for Target 1 and Major Vulnerability."""
-    exit_code = main([
-        "--fixture",
-        str(SAMPLE_FIXTURE_PATH),
-        "--ability",
-        "106050",
-        "--target",
-        "1",
-    ])
+    exit_code = main(
+        [
+            "--fixture",
+            str(SAMPLE_FIXTURE_PATH),
+            "--ability",
+            "106050",
+            "--target",
+            "1",
+        ]
+    )
 
     assert exit_code == 0
     captured = capsys.readouterr()
@@ -32,13 +38,17 @@ def test_walking_skeleton_cli_major_vulnerability_target_1(capsys: pytest.Captur
 
 
 def test_walking_skeleton_cli_all_targets(capsys: pytest.CaptureFixture[str]) -> None:
-    """End-to-end execution without specifying --target calculates combined uptime across targets."""
-    exit_code = main([
-        "--fixture",
-        str(SAMPLE_FIXTURE_PATH),
-        "--ability",
-        "106050",
-    ])
+    """End-to-end execution without specifying --target calculates combined uptime across
+    targets.
+    """
+    exit_code = main(
+        [
+            "--fixture",
+            str(SAMPLE_FIXTURE_PATH),
+            "--ability",
+            "106050",
+        ]
+    )
 
     assert exit_code == 0
     captured = capsys.readouterr()
@@ -52,12 +62,14 @@ def test_walking_skeleton_cli_all_targets(capsys: pytest.CaptureFixture[str]) ->
 
 def test_walking_skeleton_cli_non_matching_ability(capsys: pytest.CaptureFixture[str]) -> None:
     """Running CLI with an ability not present in fixture yields 0.00% uptime without error."""
-    exit_code = main([
-        "--fixture",
-        str(SAMPLE_FIXTURE_PATH),
-        "--ability",
-        "999999",
-    ])
+    exit_code = main(
+        [
+            "--fixture",
+            str(SAMPLE_FIXTURE_PATH),
+            "--ability",
+            "999999",
+        ]
+    )
 
     assert exit_code == 0
     captured = capsys.readouterr()
@@ -70,12 +82,14 @@ def test_walking_skeleton_cli_non_matching_ability(capsys: pytest.CaptureFixture
 
 def test_walking_skeleton_cli_invalid_fixture_path(capsys: pytest.CaptureFixture[str]) -> None:
     """Running CLI with a non-existent fixture file reports error and returns non-zero code."""
-    exit_code = main([
-        "--fixture",
-        "non_existent_file.json",
-        "--ability",
-        "106050",
-    ])
+    exit_code = main(
+        [
+            "--fixture",
+            "non_existent_file.json",
+            "--ability",
+            "106050",
+        ]
+    )
 
     assert exit_code != 0
     captured = capsys.readouterr()

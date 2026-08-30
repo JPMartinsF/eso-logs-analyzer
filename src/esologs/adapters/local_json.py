@@ -3,13 +3,18 @@
 import json
 from pathlib import Path
 from typing import Any
+
 from esologs.domain.models import CombatEvent
 
 
 def _extract_bounds(data: dict[str, Any]) -> tuple[int, int] | None:
     """Extract combat start and end timestamps from various JSON payload formats."""
     # 1. ESO Logs v2 GraphQL structure (reportData -> report -> fights)
-    report = data.get("data", {}).get("reportData", {}).get("report", {}) if isinstance(data.get("data"), dict) else data.get("report", {})
+    report = (
+        data.get("data", {}).get("reportData", {}).get("report", {})
+        if isinstance(data.get("data"), dict)
+        else data.get("report", {})
+    )
     if isinstance(report, dict):
         fights = report.get("fights")
         if isinstance(fights, list) and fights and isinstance(fights[0], dict):
@@ -34,7 +39,11 @@ def _extract_bounds(data: dict[str, Any]) -> tuple[int, int] | None:
 
 def _extract_events_list(data: dict[str, Any]) -> list[Any]:
     """Extract raw events list from GraphQL or flat JSON payload."""
-    report = data.get("data", {}).get("reportData", {}).get("report", {}) if isinstance(data.get("data"), dict) else data.get("report", {})
+    report = (
+        data.get("data", {}).get("reportData", {}).get("report", {})
+        if isinstance(data.get("data"), dict)
+        else data.get("report", {})
+    )
     if isinstance(report, dict):
         events_container = report.get("events")
         if isinstance(events_container, dict):
@@ -91,11 +100,17 @@ def _parse_event_dict(item: dict[str, Any]) -> CombatEvent | None:
     duration = int(dur)
 
     # Event Type
-    event_type = str(item.get("type") or item.get("event_type") or item.get("eventType") or "applybuff")
+    event_type = str(
+        item.get("type") or item.get("event_type") or item.get("eventType") or "applybuff"
+    )
 
     # Source & Target IDs
-    src = item.get("sourceID") if "sourceID" in item else item.get("source_id", item.get("source", 0))
-    tgt = item.get("targetID") if "targetID" in item else item.get("target_id", item.get("target", 0))
+    src = (
+        item.get("sourceID") if "sourceID" in item else item.get("source_id", item.get("source", 0))
+    )
+    tgt = (
+        item.get("targetID") if "targetID" in item else item.get("target_id", item.get("target", 0))
+    )
     source_id = int(src) if isinstance(src, (int, float)) else 0
     target_id = int(tgt) if isinstance(tgt, (int, float)) else 0
 
